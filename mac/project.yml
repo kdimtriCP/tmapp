@@ -1,0 +1,55 @@
+name: Troublemaker
+options:
+  bundleIdPrefix: works.kdimtri
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  Report:
+    path: ..
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    exactVersion: 1.10.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Troublemaker:
+    type: application
+    platform: macOS
+    sources: [Troublemaker]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: works.kdimtri.troublemaker
+        ENABLE_HARDENED_RUNTIME: NO
+    info:
+      path: Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleShortVersionString: "1.0"
+        NSAppleEventsUsageDescription: Адрес открытой вкладки добавляется к репорту.
+    dependencies:
+      - package: Report
+        product: TroublemakerReport
+      - package: KeyboardShortcuts
+  TroublemakerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - TroublemakerTests
+      - path: Troublemaker
+        excludes: [App.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - package: Report
+        product: TroublemakerReport
+      - package: KeyboardShortcuts
+schemes:
+  Troublemaker:
+    build:
+      targets:
+        Troublemaker: all
+    test:
+      targets: [TroublemakerTests]

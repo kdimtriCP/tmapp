@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+mac/build/
+mac/Troublemaker.xcodeproj/
+mac/Info.plist

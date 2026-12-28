@@ -1,0 +1,20 @@
+[Unit]
+Description=Troublemaker: bug reports to tracker issues
+After=tracker.service
+
+[Service]
+UMask=0077
+Environment=PATH=%h/.local/bin:%h/.local/share/mise/installs/node/lts/bin:/usr/local/bin:/usr/bin:/bin
+Environment=TM_ADDR=127.0.0.1:8473
+Environment=TM_DATA=%h/.local/share/tm
+Environment=TM_JEV_URL=https://api.typesafe.ai/v1/systemone
+Environment=TM_JEV_MODEL=jev-1.14.0
+Environment=TM_MIN_CONFIDENCE=0.5
+Environment=TM_TRACKER_REPO=http://127.0.0.1:8471/api/v1/repos/kdimtri/issues
+Environment=TM_TRACKER_TOKEN_FILE=%h/.config/issue/troublemaker.token
+ExecStart=%h/.local/bin/vault run TROUBLEMAKER_PASSWORD TYPESAFEAPIKEY_PASSWORD -- %h/.local/bin/tm
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
